@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "paper2bench",
+      "front_man": "paper2bench_assistant",
+      "aliases": [
+        "paper2bench",
+        "paper2bench_assistant"
+      ],
+      "url": "paper2bench"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

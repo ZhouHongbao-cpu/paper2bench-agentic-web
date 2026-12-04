@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Paper2Bench: Open Agentic Website for browser-native ML paper verification, interactive architecture tracing, red-team logic auditing, and SHA-256 reproducibility certificates."
+    />
+    <title>Paper2Bench — Open Agentic Scientific Reproducibility Workbench</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./script.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <div class="workbench-shell" id="workbench-shell">
+      <!-- ==================== Command Header (1440px Zero-Clip) ==================== -->
+      <header class="command-header" role="banner">
+        <div class="header-left">
+          <div class="brand-lockup" title="Paper2Bench: Browser-native paper verification & Open Agentic Web workbench">
+            <svg class="brand-logo" viewBox="0 0 36 36" width="30" height="30" aria-hidden="true">
+              <defs>
+                <linearGradient id="p2bGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="55%" stop-color="#22d3ee" />
+                  <stop offset="100%" stop-color="#a855f7" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="32" height="32" rx="9" fill="#0d1527" stroke="url(#p2bGrad)" stroke-width="1.8" />
+              <path
+                d="M10 12.5L18 8L26 12.5V23.5L18 28L10 23.5V12.5Z"
+                fill="none"
+                stroke="url(#p2bGrad)"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <circle cx="18" cy="18" r="3.4" fill="#10b981" />
+              <path d="M18 8V14.6M26 12.5L21 16.2M10 23.5L15 19.8" stroke="#38bdf8" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+            <div class="brand-text">
+              <span class="brand-name">Paper2Bench</span>
+              <span class="brand-sub">Open Agentic Lab</span>
+            </div>
+          </div>
+
+          <nav class="paper-switcher" id="paper-switcher" aria-label="Canonical ML micro-papers">
+            <button
+              type="button"
+              class="paper-chip is-active"
+              id="paper-chip-flash_moe_router"
+              data-paper-id="flash_moe_router"
+            >
+              <span class="chip-icon" aria-hidden="true">⚡</span>
+              <span>Flash-MoE</span>
+            </button>
+            <button
+              type="button"
+              class="paper-chip"
+              id="paper-chip-grouped_query_flash_attn"
+              data-paper-id="grouped_query_flash_attn"
+            >
+              <span class="chip-icon" aria-hidden="true">🧠</span>
+              <span>GQA+RoPE</span>
+            </button>
+            <button
+              type="button"
+              class="paper-chip"
+              id="paper-chip-lora_rank_collapse"
+              data-paper-id="lora_rank_collapse"
+            >
+              <span class="chip-icon" aria-hidden="true">🧬</span>
+              <span>LoRA Rank</span>
+            </button>
+          </nav>
+
+          <button
+            type="button"
+            class="btn-ghost"
+            id="btn-open-upload"
+            title="Paste or upload a local Markdown or text paper for instant parsing"
+          >
+            <span aria-hidden="true">📄</span>
+            <span>Load Custom Paper</span>
+          </button>
+        </div>
+
+        <div class="header-right">
+          <button type="button" class="btn-primary-launch" id="btn-open-chat">
+            <span aria-hidden="true">🤖</span>
+            <span>Open Agentic Chat</span>
+          </button>
+
+          <a
+            id="peer-registry-link"
+            class="btn-peer-link"
+            href="./registry/index.html"
+            title="Open the companion ReproRegistry Open Agentic peer website"
+          >
+            <span aria-hidden="true">🔗</span>
+            <span>Peer: ReproRegistry</span>
+          </a>
+
+          <span class="mode-badge" id="workbench-mode-badge" title="Pure static browser-native numerical verification">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Browser-Native</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- ==================== Three-Column Deep Space Workbench ==================== -->
+      <main class="workbench-grid" id="workbench-grid">
+        <!-- ========== Left Column: Paper Outline, Math & Local Vector Search ========== -->
+        <section class="panel panel-left" aria-label="Paper outline, Unicode math, and local vector search">
+          <header class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-accent-bar is-cyan" aria-hidden="true"></span>
+              <h2 class="panel-title">Paper Outline &amp; Vector RAG</h2>
+            </div>
+            <span class="panel-badge" id="paper-section-count">5 Sections</span>
+          </header>
+
+          <div class="panel-scroll" id="left-panel-scroll">
+            <article class="paper-meta-card" id="paper-meta-card">
+              <div class="paper-meta-top">
+                <span class="paper-venue" id="paper-venue">NeurIPS / MLSys Canonical Micro-Paper</span>
+                <span class="paper-year" id="paper-year">2025</span>
+              </div>
+              <h1 class="paper-title" id="paper-title">Loading canonical research paper…</h1>
+              <p class="paper-authors" id="paper-authors"></p>
+              <p class="paper-abstract" id="paper-abstract"></p>
+              <div class="tag-row" id="paper-domain-tags"></div>
+            </article>
+
+            <!-- Local N-gram TF-IDF Cosine Vector Search -->
+            <div class="rag-box" id="rag-box">
+              <form class="rag-search-form" id="rag-search-form">
+                <label for="rag-search-input" class="sr-only">Search paper sections and formulas locally</label>
+                <input
+                  type="search"
+                  id="rag-search-input"
+                  class="rag-input"
+                  maxlength="160"
+                  placeholder="Search formulas &amp; claims (e.g., routing collapse, aux loss)"
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn-rag-search" id="btn-rag-search">Search</button>
+              </form>
+              <div class="rag-quick-bar">
+                <div class="rag-quick-chips" id="rag-quick-chips" aria-label="Quick search queries"></div>
+                <span class="rag-engine-tag" id="rag-engine-meta">TF-IDF Cosine</span>
+              </div>
+              <div class="rag-hits-container" id="rag-hits-container" hidden></div>
+            </div>
+
+            <!-- Verifiable Claims -->
+            <div class="claims-box" id="claims-box">
+              <div class="sub-header">
+                <span>Key Verifiable Claims</span>
+                <span class="sub-hint">Click to trace</span>
+              </div>
+              <ul class="claims-list" id="claims-list"></ul>
+            </div>
+
+            <!-- Section Cards with Clean Unicode Math -->
+            <div class="sections-list" id="paper-sections-list"></div>
+
+            <!-- Grounded Page Facts (Exposed dynamically via App.factsIn) -->
+            <aside class="workbench-facts-box" aria-label="Workbench scope and capabilities">
+              <p id="workbench-fact-runtime" class="fact-line">
+                Browser-native numerical workbench running deterministic Top-2 MoE routing, GQA+RoPE online Flash tiling, and LoRA Jacobi SVD simulations directly in JavaScript with zero server dependency.
+              </p>
+              <p id="workbench-fact-limits" class="fact-line">
+                Scope limits: Paper2Bench does not run remote GPU training, does not crawl external paywalled PDFs, and stores signed SHA-256 audit certificates in the current browser session (downloadable as JSON). For historical conference reproducibility baselines, consult <a href="./registry/index.html">ReproRegistry</a>.
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ========== Center Column: Interactive SVG Diagram + 5-Axis Red-Team Radar ========== -->
+        <section class="panel panel-center" aria-label="Interactive architecture diagram and red-team logic radar">
+          <header class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-accent-bar is-cyan" aria-hidden="true"></span>
+              <h2 class="panel-title">Architecture &amp; Red-Team Audit</h2>
+            </div>
+            <span class="panel-badge" id="state-version-badge">State v1</span>
+          </header>
+
+          <div class="panel-scroll center-scroll" id="center-panel-scroll">
+            <!-- Interactive Architecture SVG Card -->
+            <section class="card-block diagram-card" aria-label="Interactive architecture SVG">
+              <header class="card-header">
+                <div class="card-title-wrap">
+                  <span class="panel-accent-bar is-cyan" aria-hidden="true"></span>
+                  <div>
+                    <h3 class="card-title" id="diagram-title">Interactive Architecture Graph</h3>
+                    <p class="card-subtitle" id="diagram-subtitle">
+                      Click any node to pulse-highlight its corresponding mathematical section
+                    </p>
+                  </div>
+                </div>
+                <div class="diagram-controls" aria-label="Diagram zoom controls">
+                  <button type="button" class="btn-mini-ctrl" id="btn-zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+                  <button type="button" class="btn-mini-ctrl" id="btn-zoom-reset" title="Reset zoom" aria-label="Reset zoom">100%</button>
+                  <button type="button" class="btn-mini-ctrl" id="btn-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+                </div>
+              </header>
+
+              <div class="diagram-legend" id="diagram-legend" aria-label="Architecture node legend"></div>
+
+              <div class="diagram-viewport" id="diagram-viewport">
+                <div class="diagram-stage" id="diagram-stage"></div>
+                <div class="svg-tooltip" id="diagram-tooltip" role="tooltip" hidden></div>
+              </div>
+            </section>
+
+            <!-- 5-Axis Red-Team Logic Radar + Vulnerability Accordion -->
+            <section class="card-block critic-card" aria-label="5-axis red-team logic radar and vulnerabilities">
+              <header class="card-header">
+                <div class="card-title-wrap">
+                  <span class="panel-accent-bar is-rose" aria-hidden="true"></span>
+                  <div>
+                    <h3 class="card-title">Red-Team 5-Axis Logic Radar</h3>
+                    <p class="card-subtitle" id="critic-verdict">
+                      Adversarial audit of mathematical rigor, engineering realism, and fragility assumptions
+                    </p>
+                  </div>
+                </div>
+                <div class="critic-score-pill" id="critic-score-pill">
+                  <span class="score-num" id="critic-overall-score">76</span>
+                  <span class="score-unit">/100</span>
+                  <span class="risk-tag is-high" id="critic-risk-level">HIGH</span>
+                </div>
+              </header>
+
+              <div class="critic-layout">
+                <div class="radar-stage" id="radar-stage"></div>
+                <div class="vuln-list" id="vuln-list"></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ========== Right Column: Browser-Native Repro Lab + HiDPI Canvas + Audit Ledger ========== -->
+        <section class="panel panel-right" id="panel-right" aria-label="Browser-native reproducibility lab and audit certificates">
+          <header class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-accent-bar is-emerald" aria-hidden="true"></span>
+              <h2 class="panel-title">Browser-Native Repro Lab</h2>
+            </div>
+            <span class="sandbox-shield-mini" id="repro-engine-badge" title="Deterministic Float64 numerical verification">
+              <span aria-hidden="true">🔬</span>
+              <span>Deterministic Float64</span>
+            </span>
+          </header>
+
+          <!-- Compact 3-Preset Bar (Single Row, Zero Clip at 1440px) -->
+          <div class="preset-bar" id="preset-bar">
+            <span class="preset-bar-label">⚡ Presets</span>
+            <div class="preset-chips" id="preset-chips"></div>
+          </div>
+
+          <!-- Interactive Hyperparameter Controls + Synced Equation Readout -->
+          <div class="hyperparam-panel" id="hyperparam-panel">
+            <div class="hyperparam-grid" id="hyperparam-controls"></div>
+            <div class="hyperparam-formula-bar" id="hyperparam-formula-bar"></div>
+          </div>
+
+          <!-- Primary Experiment & Signing Action Bar -->
+          <div class="run-action-bar">
+            <button type="button" class="btn-run-sandbox" id="btn-run-repro">
+              <span class="run-btn-text">▶ Run Minimal Repro</span>
+            </button>
+            <button type="button" class="btn-reset-code" id="btn-reset-params" title="Reset hyperparameters to paper baseline">
+              ↺ Reset
+            </button>
+            <button
+              type="button"
+              class="btn-sign-cert"
+              id="btn-open-cert-modal"
+              title="Sign an irreversible SHA-256 audit certificate for the latest benchmark run"
+            >
+              🔏 Sign Audit Certificate
+            </button>
+          </div>
+
+          <!-- Execution Verdict Banner -->
+          <div class="exec-status-banner is-idle" id="exec-status-banner" role="status" aria-live="polite">
+            <div class="exec-banner-left">
+              <span class="exec-verdict-icon" id="exec-verdict-icon" aria-hidden="true">🧪</span>
+              <div class="exec-banner-text">
+                <div class="exec-verdict-title" id="exec-verdict-title">Ready · Click Run Minimal Repro</div>
+                <div class="exec-verdict-sub" id="exec-verdict-sub">
+                  Real Float64 simulation executes locally with 5 quantitative assertions
+                </div>
+              </div>
+            </div>
+            <div class="exec-banner-right">
+              <span class="exec-duration" id="exec-duration">-- ms</span>
+            </div>
+          </div>
+
+          <!-- Scrollable Result Area (First-Viewport Zero-Scroll Highlights: KPI + Dual Canvas + Assertions) -->
+          <div class="output-scroll" id="output-scroll">
+            <!-- 4 KPI Metric Cards -->
+            <div class="kpi-grid" id="kpi-grid"></div>
+
+            <!-- HiDPI Dual-Panel Canvas Chart -->
+            <div class="chart-card" id="chart-card">
+              <div class="chart-card-bar">
+                <span class="chart-card-label" id="chart-card-label">📊 Live Browser Numerical Simulation</span>
+                <button type="button" class="btn-chart-expand" id="btn-expand-chart">🔍 Expand</button>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas
+                  id="sim-canvas"
+                  width="940"
+                  height="316"
+                  role="img"
+                  aria-label="Live browser numerical simulation dual chart"
+                ></canvas>
+              </div>
+            </div>
+
+            <!-- 5-Assertion [PASS]/[FAIL] Matrix -->
+            <div class="tests-matrix" id="tests-matrix"></div>
+
+            <!-- Signed SHA-256 Audit Certificates Ledger + Direct Form -->
+            <section class="audit-ledger-box" id="audit-ledger-box" aria-labelledby="audit-ledger-heading">
+              <div class="ledger-header">
+                <h3 id="audit-ledger-heading" class="ledger-title">🔏 SHA-256 Audit Certificate Ledger</h3>
+                <span class="ledger-count" id="cert-count-badge">0 Signed</span>
+              </div>
+
+              <form class="cert-inline-form" id="cert-sign-form">
+                <div class="cert-form-fields">
+                  <label for="cert-reviewer-name" class="sr-only">Reviewer name</label>
+                  <input
+                    type="text"
+                    id="cert-reviewer-name"
+                    name="reviewerName"
+                    class="cert-input"
+                    maxlength="80"
+                    placeholder="Reviewer name (e.g., Dr. Elena Rostova)"
+                    autocomplete="name"
+                  />
+                  <label for="cert-note" class="sr-only">Optional audit note</label>
+                  <input
+                    type="text"
+                    id="cert-note"
+                    name="note"
+                    class="cert-input"
+                    maxlength="240"
+                    placeholder="Optional audit note (max 240 chars)"
+                  />
+                </div>
+                <div class="cert-form-footer">
+                  <span class="cert-error-msg" id="cert-error-msg" role="alert"></span>
+                  <button type="submit" class="btn-cert-submit" id="btn-submit-cert">Sign &amp; Issue SHA-256</button>
+                </div>
+              </form>
+
+              <p class="cert-empty" id="cert-empty">
+                No audit certificates issued yet. Run a benchmark and sign to record an immutable SHA-256 verification digest.
+              </p>
+              <ul class="cert-list" id="cert-list"></ul>
+            </section>
+
+            <!-- Collapsible Simulation Trace Log -->
+            <details class="terminal-details" id="terminal-details">
+              <summary class="terminal-summary">
+                <span>&gt;_ Deterministic Simulation Log</span>
+                <span class="terminal-exit-tag" id="terminal-exit-tag">READY</span>
+              </summary>
+              <pre class="terminal-pre" id="terminal-output">Awaiting simulation execution…</pre>
+            </details>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== Official Open Agentic Web Embedded Assistant ==================== -->
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <div class="assistant-shell">
+        <header class="assistant-intro">
+          <div class="assistant-intro-top">
+            <div>
+              <span class="assistant-eyebrow">Open Agentic Web MVP Spec 0.3 · Neuro SAN Browser Runtime</span>
+              <h2 id="assistant-heading">Ask Paper2Bench AI Assistant</h2>
+            </div>
+            <a class="assistant-peer-pill" href="./registry/index.html">
+              🔗 Cross-Site Peer: ReproRegistry
+            </a>
+          </div>
+          <p class="assistant-desc">
+            Inspect papers and formulas, run local vector search, modify hyperparameters, execute live browser benchmarks, sign SHA-256 audit certificates with explicit confirmation, or query our companion ReproRegistry peer website for historical ML conference reproducibility baselines.
+          </p>
+          <p id="assistant-privacy-note" class="assistant-note">
+            Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.
+          </p>
+          <p id="assistant-status" role="status">
+            Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.
+          </p>
+        </header>
+
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings" id="assistant-settings-drawer">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Paper2Bench · Open Agentic Scientific Reproducibility Workbench · Apache-2.0</span>
+      <span>Companion Peer: <a href="./registry/index.html">ReproRegistry</a></span>
+    </footer>
+
+    <!-- ==================== Native <dialog> Modals (Scoped with .modal-dialog) ==================== -->
+    <!-- 1. Chart HiDPI Lightbox -->
+    <dialog class="modal-dialog lightbox-dialog" id="chart-lightbox-dialog" aria-label="Expanded simulation chart view">
+      <div class="modal-header">
+        <h3 class="modal-title" id="lightbox-title">Live Browser Numerical Simulation — Expanded View</h3>
+        <button type="button" class="btn-modal-close" id="btn-close-lightbox" aria-label="Close chart lightbox">✕</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-image" alt="Expanded high-resolution scientific simulation chart" />
+      </div>
+    </dialog>
+
+    <!-- 2. Custom Paper Loader (.md / .txt upload or paste) -->
+    <dialog class="modal-dialog upload-dialog" id="upload-paper-dialog" aria-label="Load custom research paper">
+      <div class="modal-header">
+        <h3 class="modal-title">📄 Load Custom Research Paper (.md / .txt)</h3>
+        <button type="button" class="btn-modal-close" id="btn-close-upload" aria-label="Close upload dialog">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="upload-dropzone" id="modal-dropzone">
+          <input type="file" id="paper-file-input" accept=".md,.txt,text/markdown,text/plain" hidden />
+          <div class="dropzone-icon" aria-hidden="true">⬆️</div>
+          <div class="dropzone-title">
+            Drop a Markdown or plain-text paper here, or
+            <button type="button" class="link-btn" id="btn-pick-file">browse local files</button>
+          </div>
+          <div class="dropzone-hint">
+            Parsed locally into structured sections, Unicode math, local vector search, and mapped numerical verification.
+          </div>
+        </div>
+
+        <div class="divider-label"><span>Or paste paper sections directly</span></div>
+
+        <form id="paste-paper-form" class="paste-form">
+          <div class="form-row">
+            <label for="paste-paper-title" class="form-label">Paper Title (Optional)</label>
+            <input
+              type="text"
+              id="paste-paper-title"
+              class="form-input"
+              maxlength="140"
+              placeholder="e.g., Adaptive Sparse Attention with Online Normalization"
+            />
+          </div>
+          <div class="form-row">
+            <label for="paste-paper-content" class="form-label">Paper Markdown / Text Content</label>
+            <textarea
+              id="paste-paper-content"
+              class="form-textarea"
+              rows="5"
+              placeholder="# 1. Method&#10;Paste paper abstract, sections, and equations..."
+            ></textarea>
+          </div>
+          <div class="upload-feedback" id="upload-feedback" hidden></div>
+          <div class="modal-actions">
+            <button type="button" class="btn-ghost" id="btn-cancel-upload">Cancel</button>
+            <button type="submit" class="btn-primary-launch" id="btn-submit-paste">Parse &amp; Load into Workbench</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- 3. Manual Irreversible Audit Certificate Confirmation Modal -->
+    <dialog class="modal-dialog cert-dialog" id="manual-cert-dialog" aria-label="Sign immutable SHA-256 audit certificate">
+      <div class="modal-header">
+        <h3 class="modal-title">🔏 Sign Immutable SHA-256 Audit Certificate</h3>
+        <button type="button" class="btn-modal-close" id="btn-close-cert-modal" aria-label="Close certificate dialog">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="cert-modal-lead">
+          Issuing an audit certificate appends an immutable SHA-256 digest of the current paper, hyperparameters, and 5-test verdict to the session ledger. This action cannot be undone.
+        </p>
+        <dl class="cert-preview-dl" id="cert-modal-preview"></dl>
+        <form id="modal-cert-form" class="paste-form">
+          <div class="form-row">
+            <label for="modal-cert-reviewer" class="form-label">Reviewer Name (Required, 1–80 chars)</label>
+            <input
+              type="text"
+              id="modal-cert-reviewer"
+              class="form-input"
+              maxlength="80"
+              placeholder="Dr. Elena Rostova"
+              required
+            />
+          </div>
+          <div class="form-row">
+            <label for="modal-cert-note" class="form-label">Audit Note (Optional, max 240 chars)</label>
+            <textarea
+              id="modal-cert-note"
+              class="form-textarea"
+              rows="2"
+              maxlength="240"
+              placeholder="e.g., Confirmed routing collapse when auxiliary loss weight is ablated to 0.0."
+            ></textarea>
+          </div>
+          <div class="upload-feedback" id="modal-cert-error" hidden></div>
+          <div class="modal-actions">
+            <button type="button" class="btn-ghost" id="btn-decline-cert-modal">Keep Unsigned</button>
+            <button type="submit" class="btn-sign-cert" id="btn-confirm-cert-modal">Sign &amp; Issue SHA-256 Certificate</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "repro_registry"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

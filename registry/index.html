@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReproRegistry — Independent ML Reproducibility &amp; Fragility Registry</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">RR</div>
+      <div>
+        <div class="brand-title-row">
+          <h1 class="brand-title">ReproRegistry</h1>
+          <span class="badge badge-peer">Open Agentic Peer · Spec 0.3</span>
+          <span class="badge badge-bridge">Public Read Bridge: *</span>
+        </div>
+        <p class="brand-subtitle">Independent ML Reproducibility Rates, Fragile Hyperparameter Blacklist &amp; Community Verified Baselines</p>
+      </div>
+    </div>
+    <nav class="top-nav" aria-label="Registry navigation">
+      <a id="paper2bench-link" class="nav-btn nav-btn-primary" href="../index.html">← Paper2Bench Workbench</a>
+      <a class="nav-btn" href="#assistant">Ask Registry Agent</a>
+      <a class="nav-btn" href="./agent-manifest.json">Manifest JSON</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="kpi-grid" aria-label="Registry summary statistics">
+      <article class="kpi-card">
+        <span class="kpi-label">Tracked Architectures</span>
+        <strong id="kpi-papers" class="kpi-value">3</strong>
+        <span class="kpi-meta">NeurIPS / ICML / ICLR Benchmarks</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Mean Verified Repro Rate</span>
+        <strong id="kpi-repro-rate" class="kpi-value">76.4%</strong>
+        <span class="kpi-meta">96 / 125 Independent Lab Runs</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Blacklisted Fragility Traps</span>
+        <strong id="kpi-traps" class="kpi-value">6</strong>
+        <span class="kpi-meta">3 Critical · 2 High · 1 Moderate</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Logged Incident Reports</span>
+        <strong id="kpi-reports" class="kpi-value">0</strong>
+        <span class="kpi-meta">Signed SHA-256 Session Ledger</span>
+      </article>
+    </section>
+
+    <section class="filter-bar" aria-label="Filter baselines and fragility traps">
+      <div class="filter-field">
+        <label for="filter-paper">Architecture</label>
+        <select id="filter-paper">
+          <option value="all">All Architectures (3)</option>
+          <option value="flash_moe_router">Flash-MoE Top-2 Router</option>
+          <option value="grouped_query_flash_attn">GQA + RoPE Online Flash Attention</option>
+          <option value="lora_rank_collapse">LoRA Spectral Stability &amp; Rank</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="filter-severity">Fragility Severity</label>
+        <select id="filter-severity">
+          <option value="all">All Severities</option>
+          <option value="critical">Critical Only</option>
+          <option value="high">High Only</option>
+          <option value="moderate">Moderate Only</option>
+        </select>
+      </div>
+      <div class="filter-field filter-grow">
+        <label for="filter-query">Keyword Search</label>
+        <input id="filter-query" type="search" maxlength="100" placeholder="Search aux_loss, causal mask, rank collapse, routing, CV...">
+      </div>
+      <div class="filter-actions">
+        <button id="apply-filter-btn" type="button" class="btn btn-primary">Apply Filter</button>
+        <button id="reset-filter-btn" type="button" class="btn btn-ghost">Reset</button>
+      </div>
+      <p id="filter-status" class="filter-status" role="status">Showing all 3 benchmark architectures and 6 fragility traps.</p>
+    </section>
+
+    <div class="workspace-grid">
+      <div class="left-column">
+        <section class="panel" aria-labelledby="baselines-heading">
+          <div class="panel-head">
+            <div>
+              <h2 id="baselines-heading">Historical Reproducibility Rates &amp; Verified Baselines</h2>
+              <p id="registry-scope-note" class="panel-sub">Public empirical baselines compiled from peer-reviewed replications. Shared read-only over the Open Agentic Web bridge for cross-site verification.</p>
+            </div>
+            <span class="panel-pill">Live Registry</span>
+          </div>
+          <div id="baselines-list" class="baselines-list"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="traps-heading">
+          <div class="panel-head">
+            <div>
+              <h2 id="traps-heading">Known Fragile Hyperparameter Blacklist</h2>
+              <p id="blacklist-policy-note" class="panel-sub">Parameter regimes empirically confirmed to trigger routing collapse, causal leakage, or spectral rank collapse.</p>
+            </div>
+            <span class="panel-pill pill-danger">Red-Team Blacklist</span>
+          </div>
+          <div id="traps-list" class="traps-list"></div>
+        </section>
+      </div>
+
+      <aside class="right-column">
+        <section class="panel" aria-labelledby="report-form-heading">
+          <div class="panel-head">
+            <div>
+              <h2 id="report-form-heading">Submit Fragility Incident Report</h2>
+              <p class="panel-sub">Log a reproducible hyperparameter failure into this session's immutable SHA-256 incident ledger.</p>
+            </div>
+            <span class="panel-pill pill-warn">Irreversible</span>
+          </div>
+          <form id="fragility-report-form" class="report-form" novalidate>
+            <div class="form-row">
+              <label for="report-paper-id">Target Architecture</label>
+              <select id="report-paper-id" name="paperId" required>
+                <option value="flash_moe_router">Flash-MoE Top-2 Router (flash_moe_router)</option>
+                <option value="grouped_query_flash_attn">GQA + RoPE Flash Attention (grouped_query_flash_attn)</option>
+                <option value="lora_rank_collapse">LoRA Spectral Stability (lora_rank_collapse)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="report-trigger">Trigger Hyperparameter Condition</label>
+              <input id="report-trigger" name="triggerCondition" type="text" maxlength="120" required placeholder="e.g. aux_loss_weight=0.0, capacity_factor=1.0">
+            </div>
+            <div class="form-row">
+              <label for="report-summary">Observed Failure Mode &amp; Metrics</label>
+              <textarea id="report-summary" name="failureSummary" rows="3" maxlength="280" required placeholder="e.g. Expert E3 absorbs 78% of tokens (CV=2.14); drop rate exceeds 28%."></textarea>
+            </div>
+            <div class="form-row">
+              <label for="report-reporter">Reporter Name or Lab</label>
+              <input id="report-reporter" name="reporterName" type="text" maxlength="80" required placeholder="e.g. Dr. Ada Lin / Systems Eval Lab">
+            </div>
+            <p id="report-error" class="form-error" role="alert" hidden></p>
+            <button id="submit-report-btn" type="submit" class="btn btn-primary btn-full">Sign &amp; Log Fragility Incident</button>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="ledger-heading">
+          <div class="panel-head">
+            <div>
+              <h2 id="ledger-heading">Session Incident Ledger</h2>
+              <p id="ledger-policy-note" class="panel-sub">Immutable browser-local SHA-256 receipts. Reloading the page resets the local ledger; no central database is written.</p>
+            </div>
+            <span id="state-version-badge" class="panel-pill">v1</span>
+          </div>
+          <div id="submitted-reports-list" class="ledger-list">
+            <p class="empty-state">No custom fragility incidents logged in this session yet.</p>
+          </div>
+        </section>
+
+        <section class="panel facts-panel" aria-labelledby="peer-info-heading">
+          <h2 id="peer-info-heading">Cross-Site Agent Protocol Metadata</h2>
+          <p id="registry-contact-note" class="panel-sub">Network URL: <code>https://zhouhongbao-cpu.github.io/paper2bench-agentic-web/registry/repro_registry</code>. Companion workbench: Paper2Bench Interactive Paper Verification Lab.</p>
+          <p id="registry-limitations-note" class="panel-sub">This static registry does not run live GPU training jobs, accept external database uploads, issue DOIs, or review private unpublished manuscripts.</p>
+        </section>
+      </aside>
+    </div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask ReproRegistry</h2>
+      <p>Ask about historical conference reproducibility rates, community verified baselines, and blacklisted fragile hyperparameters, filter the registry view, or log a fragility incident report.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

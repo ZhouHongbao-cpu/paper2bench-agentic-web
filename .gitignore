@@ -1,0 +1,37 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Secrets & local environment overrides
+.env
+.env.local
+.env.*.local
+
+# Node dependencies & logs
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Video recording intermediate frames & temp renders (keep final submission/*.mp4)
+submission/_frames/
+submission/frames/
+submission/tmp/
+submission/*.webm
+submission/*.raw.mp4
+submission/*.tmp.mp4
+*.part
+
+# Local server request logs & scratch files
+requests.jsonl
+*.log
+.DS_Store
+Thumbs.db
+
+submission/*.mp4
+

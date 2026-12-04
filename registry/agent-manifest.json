@@ -1,0 +1,80 @@
+{
+  "brand": "ReproRegistry Assistant",
+  "networks": [
+    {
+      "name": "repro_registry",
+      "front_man": "repro_registry_assistant",
+      "hocon": "./repro_registry.network.json",
+      "description": "Query historical ML reproducibility rates, community verified baselines, and blacklisted fragile hyperparameters, or log a fragility incident.",
+      "tags": [
+        "agentified-website",
+        "reproducibility-registry",
+        "peer-agent"
+      ],
+      "sample_queries": [
+        "What are the historical reproducibility rates and known fragility traps for Flash-MoE?",
+        "Show me only critical fragility traps in the registry.",
+        "Compare verified safe hyperparameter defaults across GQA+RoPE and LoRA.",
+        "Log a fragility report for flash_moe_router with trigger aux_loss_weight=0.0, failure summary 'Expert E3 absorbed 76% of tokens and load CV exceeded 2.1', reporter Dr. Ada Lin.",
+        "Can you run a 70B GPU training job or issue an official DOI for my paper?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only; public read baselines are shared to callers through the action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "repro_registry",
+    "front_man": "repro_registry_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "repro_registry",
+        "front_man": "repro_registry_assistant",
+        "aliases": [
+          "repro_registry",
+          "repro_registry_assistant"
+        ],
+        "url": "repro_registry"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_registry_baselines",
+      "filter_registry",
+      "submit_fragility_report"
+    ]
+  }
+}

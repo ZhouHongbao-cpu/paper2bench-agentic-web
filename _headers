@@ -1,0 +1,36 @@
+# Static hosting headers for Paper2Bench Open Agentic Website and its companion
+# peer site (ReproRegistry), per Open Agentic Web MVP Spec 0.3 bundle_and_hosting.md.
+# Compatible with Netlify, Cloudflare Pages, and compatible static hosts.
+# Note: Do NOT add X-Frame-Options or restrictive frame-ancestors to /bridge/ or /registry/bridge/.
+
+# --- Primary Site: Paper2Bench ---
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/paper2bench.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+
+# --- Companion Peer Site: ReproRegistry (/registry/) ---
+/registry/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/registry/repro_registry.network.json
+  Access-Control-Allow-Origin: *
+/registry/links.json
+  Access-Control-Allow-Origin: *
+/registry/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/registry/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/registry/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/registry/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
